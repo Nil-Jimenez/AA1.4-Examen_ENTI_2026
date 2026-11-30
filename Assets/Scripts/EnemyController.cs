@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -31,15 +32,20 @@ public class EnemyController : MonoBehaviour
 
         dist = Vector2.Distance(transform.position, player.transform.position);
 
-        if (dist <= 3)
+        if (dist >= 3)
         {
             Debug.Log("andar");
+
+            Vector3 relativePos = player.position - transform.position;
+
+            Quaternion rotation = Quaternion.LookRotation(relativePos, Vector3.up);
+            transform.rotation = rotation;
 
             anim.SetFloat("Velocity", speed * 0.1f);
         }
         else
         {
-            anim.SetFloat("Velocity", 0);
+            anim.SetFloat("Velocity", 5f);
 
         }
 
@@ -48,16 +54,7 @@ public class EnemyController : MonoBehaviour
     }
 
 
-    private void LateUpdate()
-    {
-
-        transform.rotation = Quaternion.Lerp(transform.rotation, player.rotation, speedRotation * Time.deltaTime);
-        //Vector3 destino = player.position + followOffset;
-        //transform.position = Vector3.Lerp(transform.position, destino, speed * Time.deltaTime);
-
-
-    }
-
+  
 
     public void Kill()
     {

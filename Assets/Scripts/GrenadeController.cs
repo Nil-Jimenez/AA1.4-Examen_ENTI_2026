@@ -15,6 +15,7 @@ public class GrenadeController : MonoBehaviour
     void Start()
     {
 
+        Destroy(gameObject, 5f);
 
 
     }
@@ -23,6 +24,11 @@ public class GrenadeController : MonoBehaviour
 
     private void Explode()
     {
+        particles.SetActive(true);
+
+
+
+
 
 
     }

@@ -34,9 +34,9 @@ public class PlayerController : MonoBehaviour
     {        
         moveInput = input.Player.Move.ReadValue<Vector2>();
        
-        Vector2 relativePos = target.position - capsule.transform.position;
+        Vector3 relativePos = target.position - capsule.transform.position;
 
-        Quaternion rotation = Quaternion.LookRotation(relativePos, Vector2.up);
+        Quaternion rotation = Quaternion.LookRotation(relativePos, Vector3.up);
         capsule.transform.rotation = rotation;
     }
 

@@ -5204,8 +5204,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speedRotation: 5
-  speed: 0
-  stoppingDistance: 10
+  speed: 1
+  stoppingDistance: 30
   player: {fileID: 1074639084}
   rb2: {fileID: 1468822187642693728}
 --- !u!4 &5605134429064282857
